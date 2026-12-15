@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Checklist | Park It Right</title>
+<meta name="claude:search" content="Park It Right is a how-to website that teaches riders to winterize a motorcycle for storage in eight numbered steps, from washing and fuel stabilizer to battery care and covering the bike. Visitors read step pages with tools lists and safety callouts, tick off a printable checklist, and use a stabilizer calculator. It looks like a tidy garage shop manual: gunmetal header, frost-white pages, safety-orange accents.">
+<meta name="description" content="A one-page motorcycle winterizing checklist with a storage log, ready to print.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Roboto+Mono:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="52" height="40">Park It Right</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="steps.html">Steps</a></li>
+      <li><a href="gear.html">Gear</a></li>
+      <li><a href="checklist.html" aria-current="page">Checklist</a></li>
+      <li><a href="spring.html">Spring Wake-Up</a></li>
+      <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap page">
+  <style>
+    .cl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 18px 0 18px; }
+    .cl-head h1 { margin: 0; }
+    .cl-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 6px 0 22px; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--safety-orange); transition: width .3s; }
+    .progress { font-weight: 600; }
+    .cl-cols { display: flex; flex-wrap: wrap; gap: 18px; }
+    .cl-group { flex: 1 1 300px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+    .cl-group h2 { font-size: 1.2rem; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+    .cl-group h2 span { color: var(--num); font-size: 1.5rem; }
+    .log { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .log .field { flex: 1 1 200px; }
+    .log .wide { flex-basis: 100%; }
+    .log textarea { font: 16px var(--body); min-height: 70px; padding: 8px 10px; border: 1px solid var(--garage-concrete); border-radius: 4px; background: var(--surface); color: var(--ink); resize: vertical; }
+    .print-only { display: none; }
+    @media (max-width: 760px) { .cl-tools { width: 100%; } .cl-tools .btn { flex: 1 1 auto; width: auto; } }
+    @media print {
+      .cl-head { margin: 0 0 6px; }
+      .cl-head h1 { font-size: 20pt; }
+      .cl-tools, .bar, .progress-row { display: none !important; }
+      .print-only { display: block; margin: 0 0 8px; }
+      .cl-cols { display: block; columns: 2; column-gap: 18px; }
+      .cl-group { break-inside: avoid; border: 1px solid gray; padding: 6px 10px; margin: 0 0 8px; }
+      .cl-group h2 { font-size: 12pt; }
+      .cl-group h2 span { color: black; font-size: 14pt; }
+      .ticks label { padding: 3px 0; }
+      input[type=checkbox] { width: 14px; height: 14px; border: 1.5px solid black; background: white; }
+      input[type=checkbox]:checked { background: white; border-color: black; }
+      input[type=checkbox]::after { border-color: black; width: 8px; height: 4px; border-width: 0 0 2px 2px; }
+      input[type=checkbox]:checked + span { text-decoration: none; color: black; }
+      .log { margin-top: 8px; gap: 8px; }
+      .log input, .log textarea { border: 0; border-bottom: 1px solid black; border-radius: 0; min-height: 24px; padding: 2px 0; }
+      .log textarea { min-height: 40px; resize: none; }
+      .log ::placeholder { color: transparent; }
+    }
+  </style>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Printable Checklist</span></li></ol></nav>
+  <div data-save="checklist">
+    <div class="cl-head">
+      <h1>Winterizing checklist</h1>
+      <div class="cl-tools no-print">
+        <button class="btn small print-btn" type="button">Print checklist</button>
+        <button class="btn small ghost clear" type="button">Clear all</button>
+      </div>
+    </div>
+    <p class="print-only">Park It Right &middot; tape this to the garage wall. Follow your owner's manual for specs.</p>
+    <div class="progress-row no-print"><span class="progress">0 done</span> <span style="color:var(--muted)">&middot; ticks are saved in this browser</span></div>
+    <div class="bar no-print"><i></i></div>
+    <div class="cl-cols">
+      <section class="cl-group">
+        <h2><span>1</span>Wash &amp; Dry</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c1-0"><span>Bike washed, including wheels and underside</span></label></li>
+          <li><label><input type="checkbox" id="c1-1"><span>Dried with towels and air</span></label></li>
+          <li><label><input type="checkbox" id="c1-2"><span>Wax on paint, protectant on bare metal</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>2</span>Fuel &amp; Stabilizer</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c2-0"><span>Stabilizer added before filling</span></label></li>
+          <li><label><input type="checkbox" id="c2-1"><span>Tank filled to just below the neck</span></label></li>
+          <li><label><input type="checkbox" id="c2-2"><span>Engine run 5–10 min outdoors to circulate fuel</span></label></li>
+          <li><label><input type="checkbox" id="c2-3"><span>Carb: float bowls / petcock per manual</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>3</span>Oil &amp; Filter</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c3-0"><span>Oil drained warm</span></label></li>
+          <li><label><input type="checkbox" id="c3-1"><span>New filter installed</span></label></li>
+          <li><label><input type="checkbox" id="c3-2"><span>Drain plug torqued with new washer</span></label></li>
+          <li><label><input type="checkbox" id="c3-3"><span>Refilled and level checked</span></label></li>
+          <li><label><input type="checkbox" id="c3-4"><span>Coolant checked (liquid-cooled)</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>4</span>Battery</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c4-0"><span>Maintainer connected (or battery removed and on maintainer)</span></label></li>
+          <li><label><input type="checkbox" id="c4-1"><span>Status light shows charging/float</span></label></li>
+          <li><label><input type="checkbox" id="c4-2"><span>Date written on the storage log</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>5</span>Tires &amp; Stand</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c5-0"><span>Both tires set to label pressure</span></label></li>
+          <li><label><input type="checkbox" id="c5-1"><span>Bike on a stand (or on plywood/carpet)</span></label></li>
+          <li><label><input type="checkbox" id="c5-2"><span>Reminder set to check pressure monthly</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>6</span>Chain &amp; Lube</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c6-0"><span>Chain cleaned and dried</span></label></li>
+          <li><label><input type="checkbox" id="c6-1"><span>Chain lubed and excess wiped</span></label></li>
+          <li><label><input type="checkbox" id="c6-2"><span>Slack checked against manual</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>7</span>Seal Openings</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c7-0"><span>Exhaust plugged</span></label></li>
+          <li><label><input type="checkbox" id="c7-1"><span>Airbox intake covered</span></label></li>
+          <li><label><input type="checkbox" id="c7-2"><span>REMOVE PLUGS tag on the key</span></label></li>
+          <li><label><input type="checkbox" id="c7-3"><span>Traps or bait set</span></label></li>
+        </ul>
+      </section>
+      <section class="cl-group">
+        <h2><span>8</span>Cover &amp; Store</h2>
+        <ul class="ticks">
+          <li><label><input type="checkbox" id="c8-0"><span>Cover on and strapped</span></label></li>
+          <li><label><input type="checkbox" id="c8-1"><span>Away from flames and heaters</span></label></li>
+          <li><label><input type="checkbox" id="c8-2"><span>Insurance checked</span></label></li>
+          <li><label><input type="checkbox" id="c8-3"><span>Storage log filled in</span></label></li>
+        </ul>
+      </section>
+    </div>
+    <section class="log" aria-label="Storage log">
+      <label class="field">Date stored<input id="log-date" type="text" autocomplete="off" placeholder="e.g. Nov 22"></label>
+      <label class="field">Odometer<input id="log-odo" type="text" inputmode="numeric" autocomplete="off"></label>
+      <label class="field">Maintainer connected on<input id="log-batt" type="text" autocomplete="off"></label>
+      <label class="field wide">Notes for spring<textarea id="log-notes" placeholder="Parts to order, chain slack, anything that looked worn"></textarea></label>
+    </section>
+  </div>
+  <p class="no-print" style="margin-top:26px">Riding season again? Run the <a href="spring.html">Spring Wake-Up</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="52" height="40">Park It Right</a>
+      <p>General guidance for winter storage. Your owner's manual comes first for specs, fluids and procedures.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="steps.html">The Steps</a></li>
+        <li><a href="checklist.html">Printable Checklist</a></li>
+        <li><a href="gear.html">Gear &amp; Supplies</a></li>
+        <li><a href="spring.html">Spring Wake-Up</a></li>
+        <li><a href="about.html">Sources &amp; Credits</a></li>
+      </ul>
+      <p style="margin-top:12px">&copy; 2026 Augustus Guy &middot; Based on the MC Garage winterizing video</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

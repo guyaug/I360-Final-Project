@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park It Right</title>
+<meta name="claude:search" content="Park It Right is a how-to website that teaches riders to winterize a motorcycle for storage in eight numbered steps, from washing and fuel stabilizer to battery care and covering the bike. Visitors read step pages with tools lists and safety callouts, tick off a printable checklist, and use a stabilizer calculator. It looks like a tidy garage shop manual: gunmetal header, frost-white pages, safety-orange accents.">
+<meta name="description" content="Winterize your motorcycle in eight clear, numbered steps, with tools lists, safety tips and a printable checklist.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Roboto+Mono:wght@400;500&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="52" height="40">Park It Right</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="steps.html">Steps</a></li>
+      <li><a href="gear.html">Gear</a></li>
+      <li><a href="checklist.html">Checklist</a></li>
+      <li><a href="spring.html">Spring Wake-Up</a></li>
+      <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <style>
+    .hero { position: relative; background: var(--gunmetal); color: white; overflow: hidden; }
+    .hero .wrap { position: relative; z-index: 1; min-height: clamp(320px, 44vh, 440px); display: flex; flex-direction: column; justify-content: center; padding-top: 48px; padding-bottom: 48px; }
+    .hero-text { max-width: 520px; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; margin-bottom: .25em; }
+    .hero p { font-size: 1.2rem; color: var(--hero-text); max-width: 32ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .hero .btn.ghost { color: white; }
+    .why { display: flex; flex-direction: row; gap: 40px; align-items: flex-start; }
+    .why > div { flex: 3 1 0; }
+    .why ul { flex: 2 1 0; list-style: none; margin: 0; padding: 0; }
+    .why ul li { padding: 10px 0 10px 16px; border-left: 4px solid var(--safety-orange); margin-bottom: 10px; background: var(--surface); padding-right: 12px; }
+    .why h2 { margin-top: 0; }
+    .feature { display: flex; flex-direction: row; gap: 32px; align-items: center; }
+    .feature .video { flex: 3 1 0; }
+    .feature .copy { flex: 2 1 0; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; background: black; border-radius: var(--radius); overflow: hidden; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video p { margin: 8px 0 0; font-size: .95rem; }
+    .strip { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+    .strip a { display: flex; gap: 8px; align-items: center; padding: 10px 14px; min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-family: var(--head); font-size: 1.05rem; }
+    .strip a:hover { border-color: var(--safety-orange); }
+    .strip span { color: var(--num); font-weight: 700; }
+    @media (max-width: 760px) {
+      .hero .wrap { min-height: 0; padding-top: 24px; padding-bottom: 32px; }
+      .why, .feature { flex-direction: column; gap: 20px; }
+      .why > div, .why ul, .feature .video, .feature .copy { flex: 1 1 auto; width: 100%; }
+    }
+  </style>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Park It Right</h1>
+        <p>Winterize your motorcycle in eight clear steps, from the first wash to the cover going on.</p>
+        <div class="hero-actions">
+          <a class="btn" href="steps.html">Start the guide</a>
+          <a class="btn ghost" href="checklist.html">Printable checklist</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap why">
+      <div class="intro">
+        <h2>Why winterizing matters</h2>
+        <p>A bike that sits for four or five months without preparation usually costs money in spring. Old fuel gums up the carburetor or injectors, the battery goes flat or freezes, the tires flat-spot, rust creeps onto bare metal, and mice move into the airbox.</p>
+        <p>Every one of those problems is cheap to prevent. This guide walks through the whole job one step at a time, with what to do, why it matters, and the tools you need. It's laid out so you can follow along on your phone with the bike in front of you.</p>
+      </div>
+      <ul aria-label="At a glance">
+        <li><b>8 steps</b>, done in order</li>
+        <li><b>About 3–4 hours</b> in total</li>
+        <li><b>Basic tools</b>, no mechanic needed</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band concrete" aria-labelledby="cards-h">
+    <div class="wrap">
+      <h2 id="cards-h" style="margin-top:0">The big four</h2>
+      <div class="grid">
+      <div class="card"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="21" height="33" rx="3"/><rect x="11" y="12" width="13" height="8"/><path d="M28 15h4a3 3 0 0 1 3 3v14a3 3 0 0 0 6 0V18l-5-6"/><path d="M4 40h27"/></svg><h3>Fuel</h3><p>Old gas turns to varnish. Stabilizer and a full tank keep it fresh.</p><a class="more" href="step-2-fuel-stabilizer.html">Step 2: Fuel &amp; Stabilizer &rarr;</a></div>
+      <div class="card"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="14" width="38" height="25" rx="3"/><path d="M11 14V9h7v5M30 14V9h7v5"/><path d="M10 26h7M31 26h7M34.5 22.5v7"/></svg><h3>Battery</h3><p>A maintainer keeps the battery charged so it doesn't go flat or freeze.</p><a class="more" href="step-4-battery.html">Step 4: Battery &rarr;</a></div>
+      <div class="card"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5S11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5Z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg><h3>Oil</h3><p>Fresh oil protects the engine better than a season's worth of acidic used oil.</p><a class="more" href="step-3-oil-filter.html">Step 3: Oil &amp; Filter &rarr;</a></div>
+      <div class="card"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 24 7l19 13v21H5Z"/><path d="M12 41V26h24v15M12 31h24M12 36h24"/></svg><h3>Storage</h3><p>Plugs, a stand and a breathable cover protect against mice, flat spots and rust.</p><a class="more" href="step-8-cover-store.html">Step 8: Cover &amp; Store &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="video-h">
+    <div class="wrap feature">
+      <div class="video">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/oyZBX_Bw-pI" title="MC Garage: How to Winterize Your Motorcycle (YouTube)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p>Video not loading? <a href="https://www.youtube.com/watch?v=oyZBX_Bw-pI">Watch it on YouTube</a>.</p>
+      </div>
+      <div class="copy">
+        <h2 id="video-h" style="margin-top:0">Watch the walkthrough</h2>
+        <p>The MC Garage video shows the whole process in a real garage. Watch it once before you start, then keep this site open on your phone while you work, one step at a time.</p>
+        <a class="btn" href="checklist.html">Get the printable checklist</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band concrete" aria-labelledby="strip-h">
+    <div class="wrap">
+      <h2 id="strip-h" style="margin-top:0">Jump to a step</h2>
+      <ol class="strip">
+<li><a href="step-1-wash-dry.html"><span>1</span>Wash &amp; Dry</a></li>
+<li><a href="step-2-fuel-stabilizer.html"><span>2</span>Fuel &amp; Stabilizer</a></li>
+<li><a href="step-3-oil-filter.html"><span>3</span>Oil &amp; Filter</a></li>
+<li><a href="step-4-battery.html"><span>4</span>Battery</a></li>
+<li><a href="step-5-tires-stand.html"><span>5</span>Tires &amp; Stand</a></li>
+<li><a href="step-6-chain-lube.html"><span>6</span>Chain &amp; Lube</a></li>
+<li><a href="step-7-seal-openings.html"><span>7</span>Seal Openings</a></li>
+<li><a href="step-8-cover-store.html"><span>8</span>Cover &amp; Store</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="52" height="40">Park It Right</a>
+      <p>General guidance for winter storage. Your owner's manual comes first for specs, fluids and procedures.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="steps.html">The Steps</a></li>
+        <li><a href="checklist.html">Printable Checklist</a></li>
+        <li><a href="gear.html">Gear &amp; Supplies</a></li>
+        <li><a href="spring.html">Spring Wake-Up</a></li>
+        <li><a href="about.html">Sources &amp; Credits</a></li>
+      </ul>
+      <p style="margin-top:12px">&copy; 2026 Augustus Guy &middot; Based on the MC Garage winterizing video</p>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
